@@ -35,7 +35,7 @@ void fragment() {
 	}
 	
 	// Apply Noise
-	pixelColor = (pixelColor + noisePixel)/2;
+	pixelColor = (pixelColor + noisePixel)/2.0f;
 
 	textureColor.rgb = vec3(pixelColor, pixelColor, pixelColor);
 	COLOR = textureColor;

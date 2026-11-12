@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cpysuopv36ttx"]
 
 [ext_resource type="Material" uid="uid://c7b21mj1fbj38" path="res://DitherShader.tres" id="1_xtwlf"]
+[ext_resource type="Script" uid="uid://bq5bcqg0ipdyy" path="res://Scripts/CameraMovement.cs" id="2_2j6u4"]
 [ext_resource type="Texture2D" uid="uid://baq45hbdlyvnw" path="res://Imports/20261021_080214.jpg" id="2_50cbs"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_c4sjg"]
@@ -24,6 +25,7 @@ grow_vertical = 2
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=372657157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.95696497)
+script = ExtResource("2_2j6u4")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2039967117]
 transform = Transform3D(0.6226031, -0.32395348, 0.71233386, 0, 0.91028684, 0.4139781, -0.78253776, -0.25774404, 0.5667475, 2.9090526, 0, -0.7262273)
