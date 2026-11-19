@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpysuopv36ttx"]
 
-[ext_resource type="Material" uid="uid://c7b21mj1fbj38" path="res://DitherShader.tres" id="1_xtwlf"]
+[ext_resource type="Material" uid="uid://c7b21mj1fbj38" path="res://Shaders/DitherShader.tres" id="1_xtwlf"]
 [ext_resource type="Script" uid="uid://bq5bcqg0ipdyy" path="res://Scripts/CameraMovement.cs" id="2_2j6u4"]
 [ext_resource type="Texture2D" uid="uid://baq45hbdlyvnw" path="res://Imports/20261021_080214.jpg" id="2_50cbs"]
 
