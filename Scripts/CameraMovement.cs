@@ -1,12 +1,14 @@
 using Godot;
 using System;
 
-public partial class CameraMovement : Camera3D
+public partial class CameraMovement : Node3D
 {
 	[Export]
 	private float mouseLookVertical = 4000;
 	[Export]
 	private float mouseBorderBounceStrength = 20;
+	[Export]
+	private Camera3D camera;
 	private Vector2 previousMouse;
 	private bool mouseMove = false;
 
@@ -22,30 +24,27 @@ public partial class CameraMovement : Camera3D
 	{
 		Position += Movement(2);
 		if(mouseMove){
-			RotateObjectLocal(Vector3.Right, previousMouse.Y/mouseLookVertical);
 			RotateObjectLocal(Vector3.Up, previousMouse.X/mouseLookVertical);
-			Vector3 clampedVerticalLook = new Vector3(Mathf.Clamp(Rotation.X, -0.40f, 0.0f), Rotation.Y, Rotation.Z);
-			float distance = clampedVerticalLook.DistanceTo(Rotation)*mouseBorderBounceStrength;
-			Rotation = Rotation.Lerp(clampedVerticalLook, (float)delta*distance);
 			mouseMove = false;
 		}
 	}
 
 	private Vector3 Movement(float speed){
+		Basis camBasis = camera.GlobalBasis;
 		Vector3 vel = new Vector3();
 		if (Input.IsActionPressed("forward")){
 			// -Transform.Basis.Z is the local forward vector
-			vel -= Transform.Basis.Z * speed;
+			vel -= camBasis.Z * speed;
 		}
 		else if (Input.IsActionPressed("back")){
-			vel += Transform.Basis.Z * speed;
+			vel += camBasis.Z * speed;
 		}
 		if (Input.IsActionPressed("right")){
 			// -Transform.Basis.Z is the local right vector
-			vel += Transform.Basis.X * speed;
+			vel += camBasis.X * speed;
 		}
 		else if (Input.IsActionPressed("left")){
-			vel -= Transform.Basis.X * speed;
+			vel -= camBasis.X * speed;
 		}
 		if (Input.IsActionPressed("up")){
 			vel += Vector3.Up * speed;

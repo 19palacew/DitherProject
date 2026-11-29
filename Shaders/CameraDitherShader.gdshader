@@ -1,7 +1,6 @@
 shader_type canvas_item;
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
-uniform sampler2D noiseTexture : source_color;
 
 float rgbToGreyScale(vec3 color){
 	// Convert to Greyscale
@@ -17,10 +16,7 @@ float rgbToGreyScale(vec3 color){
 }
 
 void fragment() {
-	vec2 newUV = UV;
-	//newUV.x = newUV.x + 0.50f;
-	vec4 textureColor = texture(screen_texture, newUV);
-	float noisePixel = texture(noiseTexture, newUV).r;
+	vec4 textureColor = texture(screen_texture, UV);
 	float pixelColor =  rgbToGreyScale(textureColor.rgb);
 	
 	//Thresholding
@@ -33,10 +29,6 @@ void fragment() {
 	} else {
 		pixelColor = 0.0f;
 	}
-	
-	// Apply Noise
-	pixelColor = (pixelColor + noisePixel)/2.0f;
-
 	textureColor.rgb = vec3(pixelColor, pixelColor, pixelColor);
 	COLOR = textureColor;
 }

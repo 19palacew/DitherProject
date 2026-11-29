@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://c7b21mj1fbj38"]
 
-[ext_resource type="Shader" uid="uid://c5xqspbar8xt8" path="res://Shaders/ImageDitherShader.gdshader" id="1_fwmhx"]
+[ext_resource type="Shader" uid="uid://dbeecpn1qydmw" path="res://Shaders/ImageColorOrderedDitherShader.gdshader" id="1_fwmhx"]
 [ext_resource type="Texture2D" uid="uid://baq45hbdlyvnw" path="res://Imports/20261021_080214.jpg" id="2_mx36u"]
 
 [resource]
