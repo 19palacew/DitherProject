@@ -1,9 +1,9 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://c7b21mj1fbj38"]
 
-[ext_resource type="Shader" uid="uid://dbeecpn1qydmw" path="res://Shaders/ImageColorOrderedDitherShader.gdshader" id="1_fwmhx"]
+[ext_resource type="Shader" uid="uid://luhtruc3ho06" path="res://Shaders/ImageWFCShader.gdshader" id="1_mx36u"]
 [ext_resource type="Texture2D" uid="uid://baq45hbdlyvnw" path="res://Imports/20261021_080214.jpg" id="2_mx36u"]
 
 [resource]
-shader = ExtResource("1_fwmhx")
+shader = ExtResource("1_mx36u")
 shader_parameter/preProcessImage = ExtResource("2_mx36u")
 shader_parameter/colorSpaceSpread = 0.0
